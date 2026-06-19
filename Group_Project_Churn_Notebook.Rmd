@@ -1,0 +1,95 @@
+---
+title: "ABC Wireless Churn Project - Technical Appendix"
+author: "Steve Lambert / Group Project Team"
+output:
+  html_notebook: default
+  word_document: default
+---
+
+# Purpose
+
+This notebook is a compact technical appendix for the group project. It runs the main R script and then displays the core output tables/plots that the report and presentation teams can use.
+
+# Run Main Script
+
+```{r run-main-script, echo=TRUE, message=TRUE, warning=TRUE}
+source("ABC_Wireless_Churn_Full_Script.R")
+```
+
+# Overall Churn Summary
+
+```{r overall-summary, echo=FALSE}
+if (file.exists("outputs/tables/overall_churn_summary.csv")) {
+  overall_churn_summary <- read.csv("outputs/tables/overall_churn_summary.csv")
+  knitr::kable(overall_churn_summary)
+}
+```
+
+# Missing Data Summary
+
+```{r missing-summary, echo=FALSE}
+if (file.exists("outputs/tables/raw_missing_percent_by_variable.csv")) {
+  missing_summary <- read.csv("outputs/tables/raw_missing_percent_by_variable.csv")
+  knitr::kable(missing_summary)
+}
+```
+
+# Model Comparison
+
+```{r model-comparison, echo=FALSE}
+if (file.exists("outputs/tables/validation_model_comparison.csv")) {
+  validation_model_comparison <- read.csv("outputs/tables/validation_model_comparison.csv")
+  knitr::kable(validation_model_comparison)
+}
+```
+
+# Variable Importance
+
+```{r variable-importance, echo=FALSE}
+if (file.exists("outputs/tables/cart_variable_importance.csv")) {
+  variable_importance <- read.csv("outputs/tables/cart_variable_importance.csv")
+  knitr::kable(head(variable_importance, 10))
+}
+```
+
+# EDA Plots
+
+```{r eda-plots, echo=FALSE, out.width="90%"}
+if (file.exists("outputs/plots/churn_rate_by_international_plan.png")) {
+  knitr::include_graphics("outputs/plots/churn_rate_by_international_plan.png")
+}
+if (file.exists("outputs/plots/churn_rate_by_customer_service_calls.png")) {
+  knitr::include_graphics("outputs/plots/churn_rate_by_customer_service_calls.png")
+}
+```
+
+# ROC Curves
+
+```{r roc-plots, echo=FALSE, out.width="90%"}
+if (file.exists("outputs/plots/roc_logistic_validation.png")) {
+  knitr::include_graphics("outputs/plots/roc_logistic_validation.png")
+}
+if (file.exists("outputs/plots/roc_cart_validation.png")) {
+  knitr::include_graphics("outputs/plots/roc_cart_validation.png")
+}
+```
+
+# CART Tree
+
+```{r tree-plot, echo=FALSE, out.width="100%"}
+if (file.exists("outputs/plots/cart_tree_plot.png")) {
+  knitr::include_graphics("outputs/plots/cart_tree_plot.png")
+}
+```
+
+# Prediction Output Check
+
+```{r prediction-check, echo=FALSE}
+if (file.exists("outputs/Churn_Predictions.csv")) {
+  predictions <- read.csv("outputs/Churn_Predictions.csv")
+  cat("Prediction rows:", nrow(predictions), "\n")
+  cat("Minimum churn probability:", min(predictions$Churn_Prob), "\n")
+  cat("Maximum churn probability:", max(predictions$Churn_Prob), "\n")
+  knitr::kable(head(predictions, 10))
+}
+```
